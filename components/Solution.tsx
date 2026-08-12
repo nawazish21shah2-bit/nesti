@@ -49,20 +49,20 @@ function ListingsMock() {
   ];
 
   return (
-    <div className="p-5 grid grid-cols-3 gap-3">
+    <div className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
       {[
         ["Marina Heights 4B", "$412,000", "Active"],
         ["Cedar Court", "$298,500", "Active"],
         ["Lakeview Res.", "$560,000", "Pending"],
       ].map(([name, price, status], i) => (
         <div key={i} className="rounded-sm border border-line bg-white/60 p-3">
-          <div className="h-16 rounded-sm bg-blueprint/10 mb-2 relative overflow-hidden">
+          <div className="h-24 sm:h-16 rounded-sm bg-blueprint/10 mb-2 relative overflow-hidden">
             <Image
               src={propertyImages[i]}
               alt={name}
               fill
               className="object-cover"
-              sizes="120px"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             />
           </div>
           <div className="font-body text-xs text-ink truncate">{name}</div>
@@ -70,7 +70,7 @@ function ListingsMock() {
           <div className="font-mono text-[10px] text-ink-soft/60 uppercase mt-0.5">{status}</div>
         </div>
       ))}
-      <div className="col-span-3 flex items-center gap-2 pt-1">
+      <div className="col-span-1 sm:col-span-2 lg:col-span-3 flex flex-wrap items-center gap-2 pt-1">
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
@@ -114,9 +114,9 @@ function LeadsMock() {
       ].map(([name, source, note, assign], i) => {
         const SourceIcon = getSourceIcon(source);
         return (
-          <div key={i} className="flex items-center justify-between rounded-sm border border-line bg-white/50 px-3 py-2.5">
+          <div key={i} className="flex flex-col sm:flex-row sm:items-center justify-between rounded-sm border border-line bg-white/50 px-3 py-2.5 gap-2">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-blueprint/10 relative overflow-hidden">
+              <div className="w-8 h-8 rounded-full bg-blueprint/10 relative overflow-hidden shrink-0">
                 <Image
                   src={leadImages[i]}
                   alt={name}
@@ -130,7 +130,7 @@ function LeadsMock() {
                 <div className="font-body text-[11px] text-ink-soft mt-0.5">{note}</div>
               </div>
             </div>
-            <span className="font-mono text-[10px] text-blueprint shrink-0 ml-3">{assign}</span>
+            <span className="font-mono text-[10px] text-blueprint shrink-0 sm:ml-3">{assign}</span>
           </div>
         );
       })}
@@ -147,9 +147,9 @@ function ContractsMock() {
         ["Offer Letter — Lakeview Res.", "Draft", 20],
       ].map(([name, status, pct], i) => (
         <div key={i} className="rounded-sm border border-line bg-white/50 p-3">
-          <div className="flex items-center justify-between mb-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 gap-2">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-sm bg-brass/10 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-sm bg-brass/10 flex items-center justify-center shrink-0">
                 <FileText className="w-4 h-4 text-brass" strokeWidth={1.5} />
               </div>
               <span className="font-body text-xs text-ink">{name}</span>
@@ -167,8 +167,8 @@ function ContractsMock() {
 
 function AnalyticsMock() {
   return (
-    <div className="p-5 grid grid-cols-3 gap-3">
-      <div className="col-span-2 rounded-sm border border-line bg-white/50 p-3">
+    <div className="p-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className="col-span-1 sm:col-span-2 rounded-sm border border-line bg-white/50 p-3">
         <div className="flex items-center gap-2 mb-2">
           <BarChart3 className="w-4 h-4 text-brass" strokeWidth={1.5} />
           <div className="font-mono text-[10px] text-ink-soft/60 uppercase">Revenue by source</div>
@@ -179,15 +179,15 @@ function AnalyticsMock() {
           ))}
         </div>
       </div>
-      <div className="flex flex-col gap-3">
-        <div className="rounded-sm border border-line bg-white/50 p-3">
+      <div className="flex flex-row sm:flex-col gap-3">
+        <div className="flex-1 rounded-sm border border-line bg-white/50 p-3">
           <div className="flex items-center gap-1 mb-1">
             <Layers className="w-3 h-3 text-blueprint" strokeWidth={1.5} />
             <div className="font-mono text-[10px] text-ink-soft/60 uppercase">Avg. response</div>
           </div>
           <div className="font-display text-xl text-ink mt-1">4m 12s</div>
         </div>
-        <div className="rounded-sm border border-line bg-white/50 p-3">
+        <div className="flex-1 rounded-sm border border-line bg-white/50 p-3">
           <div className="flex items-center gap-1 mb-1">
             <Home className="w-3 h-3 text-green" strokeWidth={1.5} />
             <div className="font-mono text-[10px] text-ink-soft/60 uppercase">Close rate</div>
@@ -229,7 +229,7 @@ export default function Solution() {
               <button
                 key={tab.key}
                 onClick={() => setActive(tab.key)}
-                className={`text-left shrink-0 lg:shrink px-4 py-3 rounded-sm border transition-colors font-body text-sm ${
+                className={`text-left shrink-0 lg:shrink px-4 py-3 rounded-sm border transition-colors font-body text-sm whitespace-nowrap ${
                   active === tab.key
                     ? "border-ink bg-ink text-paper"
                     : "border-line text-ink-soft hover:border-ink/40"
