@@ -31,7 +31,7 @@ export default function WindowFrame({
             <span className="w-2.5 h-2.5 rounded-full bg-ink/15" />
             <span className="w-2.5 h-2.5 rounded-full bg-ink/15" />
             <span className="ml-3 font-mono text-[10px] text-ink-soft/50 tracking-wide">
-              app.nesti.io
+              app.nesti.ca
             </span>
           </div>
         )}
