@@ -27,9 +27,9 @@ export default function WindowFrame({
 
         {chrome && (
           <div className="relative flex items-center gap-1.5 px-3.5 py-2.5 border-b border-line bg-paper-dim/50">
-            <span className="w-2.5 h-2.5 rounded-full bg-ink/15" />
-            <span className="w-2.5 h-2.5 rounded-full bg-ink/15" />
-            <span className="w-2.5 h-2.5 rounded-full bg-ink/15" />
+            <span className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-yellow-400/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-green-400/80" />
             <span className="ml-3 font-mono text-[10px] text-ink-soft/50 tracking-wide">
               app.nesti.ca
             </span>

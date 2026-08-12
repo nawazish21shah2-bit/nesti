@@ -5,6 +5,8 @@ import { motion, useReducedMotion, useMotionValue, useSpring, useTransform } fro
 import WindowFrame from "./WindowFrame";
 import DashboardMock from "./DashboardMock";
 import AnimatedCounter from "./AnimatedCounter";
+import Image from "next/image";
+import { Building2, Home, MapPin, Users, TrendingUp, Clock } from "lucide-react";
 
 const SCATTERED = [
   { label: "Spreadsheet", x: -230, y: -70, rotate: -8, delay: 0.1 },
@@ -14,6 +16,81 @@ const SCATTERED = [
   { label: "Contract PDF", x: -190, y: 190, rotate: -4, delay: 0.58 },
   { label: "CRM tab", x: 200, y: 200, rotate: 7, delay: 0.7 },
 ];
+
+function HeroImageSection() {
+  return (
+    <div className="relative w-full max-w-md mx-auto lg:mx-0">
+      {/* Main dashboard mockup */}
+      <motion.div
+        initial={{ opacity: 0, y: 20, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.6, delay: 0.8 }}
+        className="relative rounded-2xl overflow-hidden shadow-2xl shadow-ink/10 bg-white border border-line"
+      >
+        {/* Browser chrome */}
+        <div className="bg-paper border-b border-line px-4 py-3 flex items-center gap-2">
+          <div className="flex gap-1.5">
+            <div className="w-3 h-3 rounded-full bg-red-400/80" />
+            <div className="w-3 h-3 rounded-full bg-yellow-400/80" />
+            <div className="w-3 h-3 rounded-full bg-green-400/80" />
+          </div>
+          <div className="flex-1 ml-4">
+            <div className="bg-ink/5 rounded-md px-3 py-1.5 text-xs font-mono text-ink-soft/60">
+              app.nesti.ca/dashboard
+            </div>
+          </div>
+        </div>
+
+        {/* Dashboard content */}
+        <div className="p-6 bg-gradient-to-br from-paper to-white">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <div className="font-display text-lg font-semibold text-ink">Welcome back, Sarah</div>
+              <div className="font-body text-sm text-ink-soft">Here's what's happening today</div>
+            </div>
+            <div className="w-10 h-10 rounded-full bg-brass/10 flex items-center justify-center">
+              <Users className="w-5 h-5 text-brass" strokeWidth={1.5} />
+            </div>
+          </div>
+
+          {/* Quick stats */}
+          <div className="grid grid-cols-3 gap-3 mb-6">
+            {[
+              { label: "Active Leads", value: "24", color: "blueprint" },
+              { label: "Listings", value: "12", color: "brass" },
+              { label: "Closing", value: "3", color: "green" }
+            ].map((stat, i) => (
+              <div key={i} className="bg-white rounded-lg p-3 border border-line">
+                <div className="font-display text-xl font-semibold text-ink">{stat.value}</div>
+                <div className="font-mono text-[10px] text-ink-soft/70 uppercase tracking-wide">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* Activity feed */}
+          <div className="space-y-3">
+            {[
+              { action: "New lead", detail: "John D. requested viewing", time: "2m ago" },
+              { action: "Listing updated", detail: "Marina Heights price changed", time: "15m ago" },
+              { action: "Contract signed", detail: "Cedar Court lease agreement", time: "1h ago" }
+            ].map((item, i) => (
+              <div key={i} className="flex items-center gap-3 p-3 bg-white rounded-lg border border-line">
+                <div className="w-8 h-8 rounded-full bg-blueprint/10 flex items-center justify-center">
+                  <Clock className="w-4 h-4 text-blueprint" strokeWidth={1.5} />
+                </div>
+                <div className="flex-1">
+                  <div className="font-body text-xs font-medium text-ink">{item.action}</div>
+                  <div className="font-body text-[11px] text-ink-soft">{item.detail}</div>
+                </div>
+                <div className="font-mono text-[10px] text-ink-soft/50">{item.time}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -58,61 +135,67 @@ export default function Hero() {
       />
 
       <div className="relative max-w-6xl mx-auto px-6">
-        <div className="max-w-2xl">
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="font-mono text-[11px] tracking-[0.18em] text-blueprint uppercase mb-5"
-          >
-            Real estate operations, unified
-          </motion.div>
-
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.05] tracking-tight text-ink">
-            {"Run your whole business through one window.".split(" ").map((word, i) => (
-              <span key={i} className="inline-block overflow-hidden align-top mr-[0.28em]">
-                <motion.span
-                  initial={reduce ? false : { y: "110%" }}
-                  animate={{ y: "0%" }}
-                  transition={{ duration: 0.65, delay: 0.1 + i * 0.045, ease: [0.22, 1, 0.36, 1] }}
-                  className="inline-block"
-                >
-                  {word}
-                </motion.span>
-              </span>
-            ))}
-          </h1>
-
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="mt-6 font-body text-lg text-ink-soft leading-relaxed"
-          >
-            Nesti replaces the CRM tab, the spreadsheet, the WhatsApp thread, and the listing
-            portal with a single workspace — built for real estate teams who want to grow, not
-            juggle.
-          </motion.p>
-
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-9 flex flex-wrap items-center gap-4"
-          >
-            <a
-              href="#cta"
-              className="group relative font-body text-sm font-medium px-5 py-3 rounded-sm bg-ink text-paper overflow-hidden transition-all duration-200 hover:bg-blueprint-deep hover:scale-[1.03] active:scale-[0.98]"
+        <div className="grid lg:grid-cols-[1.5fr_1fr] gap-12 items-center">
+          <div className="max-w-2xl">
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="font-mono text-[11px] tracking-[0.18em] text-blueprint uppercase mb-5"
             >
-              <span className="relative z-10">Book a live demo</span>
-            </a>
-            <a
-              href="#how-it-works"
-              className="font-body text-sm font-medium px-5 py-3 rounded-sm border border-line text-ink hover:border-ink hover:scale-[1.03] active:scale-[0.98] transition-all duration-200"
+              Real estate operations, unified
+            </motion.div>
+
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.05] tracking-tight text-ink">
+              {"Run your whole business through one window.".split(" ").map((word, i) => (
+                <span key={i} className="inline-block overflow-hidden align-top mr-[0.28em]">
+                  <motion.span
+                    initial={reduce ? false : { y: "110%" }}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: 0.65, delay: 0.1 + i * 0.045, ease: [0.22, 1, 0.36, 1] }}
+                    className="inline-block"
+                  >
+                    {word}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
+
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              className="mt-6 font-body text-lg text-ink-soft leading-relaxed"
             >
-              See how it works ↓
-            </a>
-          </motion.div>
+              Nesti replaces the CRM tab, the spreadsheet, the WhatsApp thread, and the listing
+              portal with a single workspace — built for real estate teams who want to grow, not
+              juggle.
+            </motion.p>
+
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.25 }}
+              className="mt-9 flex flex-wrap items-center gap-4"
+            >
+              <a
+                href="#cta"
+                className="group relative font-body text-sm font-medium px-5 py-3 rounded-sm bg-ink text-paper overflow-hidden transition-all duration-200 hover:bg-blueprint-deep hover:scale-[1.03] active:scale-[0.98]"
+              >
+                <span className="relative z-10">Book a live demo</span>
+              </a>
+              <a
+                href="#how-it-works"
+                className="font-body text-sm font-medium px-5 py-3 rounded-sm border border-line text-ink hover:border-ink hover:scale-[1.03] active:scale-[0.98] transition-all duration-200"
+              >
+                See how it works ↓
+              </a>
+            </motion.div>
+          </div>
+
+          <div className="hidden lg:block">
+            <HeroImageSection />
+          </div>
         </div>
       </div>
 
@@ -143,7 +226,7 @@ export default function Hero() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.75, ease: "easeOut" }}
             style={reduce ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
-            className="relative z-10 w-full max-w-3xl"
+            className="relative z-10 w-full max-w-3xl lg:max-w-2xl"
           >
             {!reduce && (
               <motion.div

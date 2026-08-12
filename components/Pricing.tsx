@@ -47,7 +47,7 @@ export default function Pricing() {
     <section id="pricing" className="py-24 sm:py-32">
       <div className="max-w-6xl mx-auto px-6">
         <div className="max-w-xl mb-14">
-          <div className="font-mono text-[11px] tracking-[0.18em] text-blueprint uppercase mb-4">
+          <div className="font-mono text-[11px] tracking-[0.18em] text-brass uppercase mb-4">
             What you get
           </div>
           <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-tight text-ink leading-[1.15]">
@@ -65,12 +65,12 @@ export default function Pricing() {
               transition={{ duration: 0.5, delay: i * 0.08 }}
               className={`rounded-sm p-7 flex flex-col transition-all duration-300 hover:-translate-y-1.5 ${
                 plan.highlighted
-                  ? "border-2 border-blueprint bg-white relative shadow-[0_16px_40px_-12px_rgba(43,69,112,0.25)] hover:shadow-[0_24px_48px_-12px_rgba(43,69,112,0.35)]"
+                  ? "border-2 border-brass bg-white relative shadow-[0_16px_40px_-12px_rgba(169,129,79,0.25)] hover:shadow-[0_24px_48px_-12px_rgba(169,129,79,0.35)]"
                   : "border border-line bg-white/50 hover:border-ink/30 hover:shadow-[0_16px_32px_-12px_rgba(20,24,31,0.12)]"
               }`}
             >
               {plan.highlighted && (
-                <span className="absolute -top-3 left-7 font-mono text-[10px] tracking-wider uppercase bg-blueprint text-paper px-2.5 py-1 rounded-full">
+                <span className="absolute -top-3 left-7 font-mono text-[10px] tracking-wider uppercase bg-brass text-paper px-2.5 py-1 rounded-full">
                   Most popular
                 </span>
               )}
@@ -96,7 +96,7 @@ export default function Pricing() {
                 href="#cta"
                 className={`mt-8 text-center font-body text-sm font-medium px-5 py-3 rounded-sm transition-colors ${
                   plan.highlighted
-                    ? "bg-blueprint text-paper hover:bg-blueprint-deep"
+                    ? "bg-brass text-paper hover:bg-brass/90"
                     : "border border-line text-ink hover:border-ink"
                 }`}
               >
