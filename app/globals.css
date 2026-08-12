@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #F7F5F0;
+  --color-paper-dim: #EFEBE1;
+  --color-ink: #14181F;
+  --color-ink-soft: #3A4150;
+  --color-blueprint: #2B4570;
+  --color-blueprint-deep: #1B2C48;
+  --color-brass: #A9814F;
+  --color-brass-light: #C6A876;
+  --color-green: #4C7A5E;
+  --color-line: #D8D2C4;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Mullion divider — the window-cross motif used between sections */
+.mullion-divider {
+  position: relative;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.mullion-divider::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  width: 1px;
+  height: 17px;
+  background: var(--color-line);
+}
+
+/* ROI calculator slider */
+.roi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--color-brass) 0%,
+    var(--color-brass) var(--pct, 50%),
+    var(--color-line) var(--pct, 50%),
+    var(--color-line) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.roi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 3px solid var(--color-brass);
+  box-shadow: 0 2px 6px rgba(20, 24, 31, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.roi-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.roi-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 3px solid var(--color-brass);
+  box-shadow: 0 2px 6px rgba(20, 24, 31, 0.25);
+  cursor: pointer;
+}
+
+.roi-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+
+/* Infinite marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+::selection {
+  background: var(--color-brass-light);
+  color: var(--color-ink);
+}
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-blueprint);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
